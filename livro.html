@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar livro</title>
+</head>
+<body>
+    <form id="livro-form">
+        <label for="titulo">Titulo:</label>
+        <input type="text" id="titulo" name="titulo" required>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <pre id="resposta"></pre>
+
+    <script>
+        const formulario = document.getElementById('livro-form');
+        const resposta = document.getElementById('resposta');
+
+        formulario.addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+
+            const titulo = document.getElementById('titulo').value;
+            const resultado = await fetch('index-persistente.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ titulo })
+            });
+
+            resposta.textContent = JSON.stringify(await resultado.json(), null, 2);
+        });
+    </script>
+</body>
+</html>
